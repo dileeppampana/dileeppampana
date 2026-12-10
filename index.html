@@ -1,369 +1,830 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pampana Dileep | Master Portfolio</title>
+    <title>Pampana Dileep | Software Engineer & AI Developer</title>
     <!-- Tailwind CSS Engine -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icon Pack -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#030712',
+                        surface: '#0B1120',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         :root {
-            --bg-matrix: #020617;
-            --neon-blue: #3b82f6;
-            --neon-purple: #a855f7;
-            --neon-emerald: #10b981;
+            --bg-obsidian: #030712;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #6366f1;
+            --accent-purple: #a855f7;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
         }
+
         body {
-            background-color: var(--bg-matrix);
-            color: #f1f5f9;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-obsidian);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
         }
-        /* Custom Master Animation Framework */
-        @keyframes float-slow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(1deg); }
+
+        /* Scroll Progress Top Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #06b6d4, #6366f1, #a855f7, #10b981);
+            z-index: 60;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+            transition: width 0.1s ease-out;
         }
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.2; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.05); }
-        }
-        .animate-float {
-            animation: float-slow 6s ease-in-out infinite;
-        }
-        .animate-glow {
-            animation: pulse-glow 8s ease-in-out infinite;
-        }
-        /* Ultra-Premium Glassmorphism & Grid Coding Overlays */
-        .cyber-grid {
+
+        /* Subtle Architectural Grid Background */
+        .bg-grid-pattern {
+            background-size: 44px 44px;
             background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 30px 30px;
+                linear-gradient(to right, rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
         }
-        .premium-glass {
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+        /* Ambient Orbs Animation */
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -25px) scale(1.05); }
+            66% { transform: translate(-25px, 20px) scale(0.96); }
         }
-        .premium-glass:hover {
-            border-color: rgba(59, 130, 246, 0.3);
-            box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.15);
-            transform: translateY(-4px);
+        .animate-orb {
+            animation: floatOrb 14s ease-in-out infinite;
         }
-        .image-gradient-border {
-            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float-card {
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 24s linear infinite;
+        }
+
+        /* Interactive Spotlight + 3D Tilt Cards with Colored Glow Themes */
+        .spotlight-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(9, 13, 26, 0.88));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            --spot-color: rgba(6, 182, 212, 0.22);
+            --glow-border: rgba(6, 182, 212, 0.5);
+            --glow-shadow: rgba(6, 182, 212, 0.22);
+        }
+
+        .spotlight-card.theme-indigo {
+            --spot-color: rgba(99, 102, 241, 0.24);
+            --glow-border: rgba(99, 102, 241, 0.55);
+            --glow-shadow: rgba(99, 102, 241, 0.25);
+        }
+
+        .spotlight-card.theme-purple {
+            --spot-color: rgba(168, 85, 247, 0.25);
+            --glow-border: rgba(168, 85, 247, 0.55);
+            --glow-shadow: rgba(168, 85, 247, 0.25);
+        }
+
+        .spotlight-card.theme-emerald {
+            --spot-color: rgba(16, 185, 129, 0.24);
+            --glow-border: rgba(16, 185, 129, 0.55);
+            --glow-shadow: rgba(16, 185, 129, 0.24);
+        }
+
+        .spotlight-card.theme-amber {
+            --spot-color: rgba(245, 158, 11, 0.22);
+            --glow-border: rgba(245, 158, 11, 0.55);
+            --glow-shadow: rgba(245, 158, 11, 0.22);
+        }
+
+        /* Animated Top Colored Accent Strip on Boxes */
+        .spotlight-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--glow-border), transparent);
+            opacity: 0.55;
+            transition: opacity 0.35s ease, left 0.35s ease, right 0.35s ease;
+            z-index: 3;
+        }
+
+        .spotlight-card:hover::after {
+            left: 0;
+            right: 0;
+            opacity: 1;
+        }
+
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                var(--spot-color),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .spotlight-card:hover {
+            border-color: var(--glow-border);
+            box-shadow: 0 22px 45px -15px var(--glow-shadow), inset 0 1px 0 rgba(255,255,255,0.12);
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .spotlight-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Skill Chip Hover Micro-Animation */
+        .skill-pill {
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .skill-pill:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 6px 16px -4px rgba(6, 182, 212, 0.35);
+        }
+
+        /* Fail-Safe Scroll Animations */
+        html.js-animations-ready .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html.js-animations-ready .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html.js-animations-ready .reveal-stagger > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html.js-animations-ready .reveal-stagger.is-visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html.js-animations-ready .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
+        html.js-animations-ready .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.12s; }
+        html.js-animations-ready .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.20s; }
+        html.js-animations-ready .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.28s; }
+        html.js-animations-ready .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.36s; }
+        html.js-animations-ready .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.44s; }
+
+        /* Profile Photo Gradient Border */
+        .photo-frame-glow {
+            background: linear-gradient(135deg, #06b6d4, #6366f1, #a855f7, #10b981);
             padding: 3px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
         }
     </style>
 </head>
-<body class="cyber-grid min-h-screen relative overflow-x-hidden selection:bg-blue-600 selection:text-white">
+<body class="bg-grid-pattern min-h-screen relative selection:bg-cyan-500 selection:text-slate-950">
 
-    <!-- High-Fidelity Ambient Light Sources -->
-    <div class="absolute top-[-5%] left-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none animate-glow"></div>
-    <div class="absolute top-[30%] right-[-10%] w-[700px] h-[700px] bg-purple-600/5 rounded-full blur-[160px] pointer-events-none animate-glow" style="animation-delay: 2s;"></div>
-    <div class="absolute bottom-[10%] left-[10%] w-[500px] h-[500px] bg-emerald-600/5 rounded-full blur-[130px] pointer-events-none animate-glow" style="animation-delay: 4s;"></div>
+    <!-- Top Live Reading Progress Bar -->
+    <div id="scroll-progress"></div>
 
-    <!-- Navigation Core Matrix -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/60 backdrop-blur-xl border-b border-slate-900/80">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="text-xl font-black tracking-widest text-white group">
-                DILEEP<span class="text-blue-500 transition-colors group-hover:text-purple-400">.ARCHITECT</span>
+    <!-- Interactive Neural Network Particle Canvas -->
+    <canvas id="neural-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-65"></canvas>
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-cyan-500/12 rounded-full blur-[130px] animate-orb"></div>
+        <div class="absolute top-1/3 -right-32 w-[550px] h-[550px] bg-indigo-600/12 rounded-full blur-[150px] animate-orb" style="animation-delay: 3s;"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[480px] h-[480px] bg-purple-600/12 rounded-full blur-[130px] animate-orb" style="animation-delay: 6s;"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- Custom Geometric Hex-Node Emblem SVG -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-600/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                        <line x1="12" y1="2" x2="12" y2="9.5"/>
+                        <line x1="21" y1="17" x2="14.2" y2="13.2"/>
+                        <line x1="3" y1="17" x2="9.8" y2="13.2"/>
+                    </svg>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight text-white">
+                    DILEEP<span class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">.ARCHITECT</span>
+                </span>
             </a>
-            <div class="hidden md:flex items-center gap-8 text-sm font-bold tracking-wider text-slate-400">
-                <a href="#about" class="hover:text-white transition-colors">About</a>
-                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-                <a href="#architecture" class="hover:text-white transition-colors">Systems</a>
-                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-                <a href="#experience" class="hover:text-white transition-colors">Experience</a>
-                <a href="mailto:dileeppampana@gmail.com" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-xl font-black tracking-widest transition-all transform hover:-translate-y-0.5 shadow-lg shadow-blue-600/20 text-xs">
-                    INITIALIZE RUNTIME
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-indigo-400 transition-colors">Skills & AI</a>
+                <a href="#fundamentals" class="hover:text-emerald-400 transition-colors">Core CS</a>
+                <a href="#projects" class="hover:text-purple-400 transition-colors">Projects</a>
+                <a href="#experience" class="hover:text-amber-400 transition-colors">Experience</a>
+                <a href="#contact" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+                    Hire / Connect
                 </a>
             </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/[0.05] border border-white/[0.08] text-slate-200 hover:text-cyan-400 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-2xl border-b border-white/[0.08] px-6 py-5 space-y-3">
+            <a href="#about" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-200 hover:text-cyan-400">About</a>
+            <a href="#skills" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-200 hover:text-cyan-400">Skills & AI Tools</a>
+            <a href="#fundamentals" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-200 hover:text-cyan-400">Core CS Fundamentals</a>
+            <a href="#projects" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-200 hover:text-cyan-400">Featured Projects</a>
+            <a href="#experience" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-200 hover:text-cyan-400">Experience & Education</a>
+            <a href="#contact" class="mobile-nav-link block w-full text-center py-3 mt-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-slate-950 font-bold text-sm">
+                Establish Connection
+            </a>
         </div>
     </nav>
 
-    <!-- Master Interactive Hero Layout Section -->
-    <header class="max-w-6xl mx-auto px-6 pt-44 pb-28 min-h-screen flex flex-col justify-center">
+    <!-- HERO SECTION (Always immediately visible on load) -->
+    <header class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-32 sm:pt-40 pb-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <!-- Left Narrative Column -->
+            <!-- Left Hero Content -->
             <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-full text-blue-400 text-xs font-black uppercase tracking-widest">
-                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Core Stack Deployment Active
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>AVAILABLE FOR SOFTWARE ENGINEERING ROLES</span>
                 </div>
-                <p class="text-xs font-black tracking-[0.4em] text-slate-500 uppercase">2025 BTech Computer Science Graduate</p>
-                <h1 class="text-5xl md:text-7xl font-black tracking-tighter text-white leading-none">
-                    Pampana <br><span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent">Dileep</span>
-                </h1>
-                <p class="text-lg text-slate-400 font-medium max-w-xl leading-relaxed">
-                    Full-Stack Software Engineer executing distributed logic patterns across Java enterprise suites, Python environments, and highly responsive user layouts.
+
+                <div class="space-y-2">
+                    <p class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400">
+                        2025 B.Tech Computer Science Graduate
+                    </p>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
+                        Pampana <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Dileep</span>
+                    </h1>
+                </div>
+
+                <!-- Dynamic Role Badge -->
+                <div class="flex items-center gap-2 font-mono text-sm sm:text-base text-indigo-300 bg-white/[0.03] border border-white/[0.08] px-4 py-2.5 rounded-xl w-fit">
+                    <i data-lucide="terminal" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                    <span id="role-typewriter" class="font-semibold">Full-Stack Software Engineer</span>
+                    <span class="w-2 h-4 bg-cyan-400 animate-pulse inline-block"></span>
+                </div>
+
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                    Building scalable backend services, clean web interfaces, and AI-accelerated software pipelines across <span class="text-white font-semibold">Java</span>, <span class="text-white font-semibold">Python</span>, <span class="text-white font-semibold">Golang</span>, and modern <span class="text-cyan-300 font-semibold">Generative AI workflows</span>.
                 </p>
-                
-                <!-- Micro-Action Anchor Pipelines -->
-                <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="mailto:dileeppampana@gmail.com" class="flex items-center gap-2 bg-white text-slate-950 font-black text-sm px-6 py-4 rounded-xl hover:bg-slate-200 transition-all transform hover:-translate-y-1 shadow-xl">
-                        <i data-lucide="mail" class="w-4 h-4"></i> Establish Connection
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <a href="mailto:dileeppampana@gmail.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 font-bold text-sm shadow-xl shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>Contact Me</span>
                     </a>
-                    <a href="https://linkedin.com/in/Dileep3" target="_blank" class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 px-5 py-4 rounded-xl transition-all text-slate-300 hover:text-white">
-                        <i data-lucide="linkedin" class="w-4 h-4 text-blue-400"></i> LinkedIn Link
+                    <a href="https://github.com/Dileep-creator-jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-slate-200 hover:text-white font-semibold text-sm transition-all hover:-translate-y-0.5">
+                        <i data-lucide="github" class="w-4 h-4 text-purple-400"></i>
+                        <span>GitHub</span>
                     </a>
-                    <a href="https://github.com/Dileep-creator-jpg" target="_blank" class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 px-5 py-4 rounded-xl transition-all text-slate-300 hover:text-white">
-                        <i data-lucide="github" class="w-4 h-4 text-purple-400"></i> GitHub Engine
+                    <a href="https://linkedin.com/in/Dileep3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-slate-200 hover:text-white font-semibold text-sm transition-all hover:-translate-y-0.5">
+                        <i data-lucide="linkedin" class="w-4 h-4 text-cyan-400"></i>
+                        <span>LinkedIn</span>
                     </a>
+                    <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-emerald-300 font-mono text-xs font-semibold transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-emerald-400"></i>
+                        <span id="copy-email-label">Copy Email</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Right Visual Image Node Column (Your Photo Location) -->
-            <div class="lg:col-span-5 flex justify-center lg:justify-end animate-float">
-                <div class="relative group">
-                    <!-- Layered Neon Back-Glow Background Effect -->
-                    <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
-                    <div class="image-gradient-border rounded-3xl overflow-hidden shadow-2xl relative z-10">
-                        <img src="Dileep.jpeg" alt="Pampana Dileep Profile Photo" class="w-72 h-96 object-cover bg-slate-900 rounded-[21px] transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-72 h-96 bg-slate-900 flex flex-col items-center justify-center text-slate-500 p-6 text-center\'><i data-lucide=\'user\' class=\'w-12 h-12 mb-3 text-blue-500 animate-pulse\'></i><p class=\'text-xs font-mono\'>Add Dileep.jpeg to your repository root folder to display photo here</p></div>'; lucide.createIcons();">
-                    </div>
-                    <!-- Frame Layout Tags -->
-                    <div class="absolute bottom-4 left-4 z-20 bg-slate-950/80 border border-slate-800/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-[10px] font-mono tracking-widest uppercase text-slate-400">
-                        SYSTEM_USER_01 // ACTIVE
+            <!-- Right Profile Photo Column -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="relative group animate-float-card">
+                    <div class="absolute -inset-2 bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 rounded-[28px] blur-2xl opacity-25 group-hover:opacity-45 transition-opacity duration-500"></div>
+                    <div class="photo-frame-glow rounded-[26px] relative z-10 shadow-2xl">
+                        <div class="w-72 h-88 sm:w-80 sm:h-96 rounded-[23px] overflow-hidden bg-surface relative">
+                            <img 
+                                src="Dileep.jpeg" 
+                                alt="Pampana Dileep" 
+                                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 flex flex-col items-center justify-center p-6 text-center\'><div class=\'w-20 h-20 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-extrabold text-2xl mb-4 shadow-lg\'>PD</div><p class=\'text-white font-bold text-base mb-1\'>Pampana Dileep</p><p class=\'text-xs text-slate-400 font-mono leading-relaxed\'>Place <span class=\'text-cyan-400\'>Dileep.jpeg</span> in the same folder to display your portrait.</p></div>';"
+                            >
+                            <!-- Bottom Glass Status Tag -->
+                            <div class="absolute bottom-3 left-3 right-3 bg-obsidian/80 backdrop-blur-md border border-white/[0.1] px-3.5 py-2 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    <span class="font-mono text-[11px] font-semibold text-slate-200">ELURU, INDIA</span>
+                                </div>
+                                <span class="font-mono text-[10px] text-cyan-400 font-bold">CSE '25</span>
+                            </div>
+                              </div>
                     </div>
                 </div>
             </div>
-
         </div>
 
-        <!-- Metric Data Analytics Bar Layout -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-slate-900 pt-12 mt-20 w-full text-sm">
-            <div><span class="text-slate-500 block font-bold uppercase tracking-widest text-[10px] mb-1">Status Verification</span><span class="font-bold text-white text-base">Class of 2025</span></div>
-            <div><span class="text-slate-500 block font-bold uppercase tracking-widest text-[10px] mb-1">Academic Stratum</span><span class="font-bold text-emerald-400 text-base">First Class Honor</span></div>
-            <div><span class="text-slate-500 block font-bold uppercase tracking-widest text-[10px] mb-1">Network Hub Address</span><span class="font-bold text-white text-base">Eluru, India</span></div>
-            <div><span class="text-slate-500 block font-bold uppercase tracking-widest text-[10px] mb-1">Data Pipeline Routing</span><span class="font-bold text-white text-base">+91 9347298567</span></div>
+        <!-- Key Highlights Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-10 border-t border-white/[0.08]">
+            <div class="spotlight-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Graduation</span>
+                    <i data-lucide="award" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+                <span class="text-base sm:text-lg font-extrabold text-white">B.Tech CSE (2025)</span>
+            </div>
+            <div class="spotlight-card theme-emerald p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Academic Standing</span>
+                    <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <span class="text-base sm:text-lg font-extrabold text-emerald-300">First Class Distinction</span>
+            </div>
+            
+          <div class="spotlight-card theme-purple p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-purple-400">Internship</span>
+                    <i data-lucide="cloud-cog" class="w-4 h-4 text-purple-400"></i>
+                </div>
+                <span class="text-base sm:text-lg font-extrabold text-purple-300">IBM SkillsBuild (AI & Cloud)</span>
+            </div>
+            <div class="spotlight-card theme-amber p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Direct Line</span>
+                    <i data-lucide="phone-call" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <span class="text-base sm:text-lg font-extrabold text-white">+91 9347298567</span>
+            </div>
         </div>
     </header>
 
-    <!-- Core Interactive Operations Section Containers -->
-    <main class="max-w-6xl mx-auto px-6 space-y-40 pb-40">
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-28 pb-32">
 
-        <!-- Section 1: Objective Structural Narrative -->
-        <section id="about" class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-            <div class="md:col-span-1">
-                <h2 class="text-xs font-black uppercase tracking-widest text-blue-500 mb-2">// 01 // Structural Intent</h2>
-                <p class="text-3xl font-black tracking-tight text-white">Career Directive</p>
-            </div>
-            <div class="md:col-span-2 premium-glass p-8 rounded-2xl text-slate-400 leading-relaxed text-lg">
-                <p>
-                    Targeting an agile integration role within a modern software environment. Fully equipped with an optimized computational logic skillset built across core programming paradigms, decoupled microservice systems, relational databases, and interactive web tech platforms. Driven to engineer performant runtime architectures that systematically optimize business and structural data pipelines.
-                </p>
-            </div>
-        </section>
-
-        <!-- Section 2: Specialized Technical Array Framework Matrix -->
-        <section id="skills">
-            <div class="mb-12">
-                <h2 class="text-xs font-black uppercase tracking-widest text-purple-500 mb-2">// 02 // Functional Capability Modules</h2>
-                <p class="text-3xl font-black tracking-tight text-white">Engineering Capabilities</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Stack Module Card: Systems Languages -->
-                <div class="premium-glass p-6 rounded-2xl group">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6 group-hover:rotate-6 transition-transform">
-                        <i data-lucide="code-2"></i>
+        <!-- 01. CAREER OBJECTIVE -->
+        <section id="about" class="reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4 space-y-2">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-cyan-400 uppercase tracking-widest">
+                        <span>01</span>
+                        <span class="w-6 h-[1px] bg-cyan-500/50"></span>
+                        <span>Profile Summary</span>
                     </div>
-                    <h3 class="text-lg font-black text-white mb-4 tracking-tight">Core Programming</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Java (OOP Suite)</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Python</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Golang</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">C Architecture</span>
-                        <span class="bg-blue-950/40 border border-blue-800/60 px-3 py-1.5 rounded-lg text-xs font-bold text-blue-400">AI Prompting Engine</span>
-                    </div>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white">Engineering Objective</h2>
                 </div>
-
-                <!-- Stack Module Card: Interface Realization Layer -->
-                <div class="premium-glass p-6 rounded-2xl group">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-6 group-hover:rotate-6 transition-transform">
-                        <i data-lucide="monitor"></i>
-                    </div>
-                    <h3 class="text-lg font-black text-white mb-4 tracking-tight">Web Technology Stack</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">JavaScript</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">React.js Foundations</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">HTML5 / CSS3 Layouts</span>
-                        <span class="bg-purple-950/40 border border-purple-800/60 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-400">MySQL Relational DB</span>
-                    </div>
-                </div>
-
-                <!-- Stack Module Card: Operational Pipelines -->
-                <div class="premium-glass p-6 rounded-2xl group">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-6 group-hover:rotate-6 transition-transform">
-                        <i data-lucide="terminal"></i>
-                    </div>
-                    <h3 class="text-lg font-black text-white mb-4 tracking-tight">Systems & Environments</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Linux Bash Shell CLI</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Windows Ecosystems</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Git / GitHub Tracking</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">Data Structures & Logic</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">SDLC Methodologies</span>
-                        <span class="bg-slate-950/80 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 border border-slate-900">VS Code / Eclipse Tooling</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BRAND NEW SECTION 3: Systems Architecture Operational Breakdown -->
-        <section id="architecture">
-            <div class="mb-12">
-                <h2 class="text-xs font-black uppercase tracking-widest text-emerald-500 mb-2">// 03 // Production Systems Paradigm</h2>
-                <p class="text-3xl font-black tracking-tight text-white">Core Engineering Fundamentals</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-slate-900/30 border border-slate-900 p-6 rounded-xl hover:bg-slate-900/50 transition-colors">
-                    <div class="text-blue-500 text-xs font-mono mb-2">01 // NETWORKING</div>
-                    <h4 class="text-base font-bold text-white mb-2">Computer Network Systems</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Implementing strict layer protocols for fast data flow, data package validation, and safe server-to-client operations.</p>
-                </div>
-                <div class="bg-slate-900/30 border border-slate-900 p-6 rounded-xl hover:bg-slate-900/50 transition-colors">
-                    <div class="text-purple-500 text-xs font-mono mb-2">02 // ARCHITECTURE</div>
-                    <h4 class="text-base font-bold text-white mb-2">Data Structures & Logic</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Designing optimized data layouts, algorithmic complexity routines ($O(n)$ space-time tuning), and custom object parsing models.</p>
-                </div>
-                <div class="bg-slate-900/30 border border-slate-900 p-6 rounded-xl hover:bg-slate-900/50 transition-colors">
-                    <div class="text-indigo-500 text-xs font-mono mb-2">03 // FLOW MANAGEMENT</div>
-                    <h4 class="text-base font-bold text-white mb-2">SDLC Infrastructure</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Managing software progression from requirements tracking and testing down to strict compilation version control routines.</p>
-                </div>
-                <div class="bg-slate-900/30 border border-slate-900 p-6 rounded-xl hover:bg-slate-900/50 transition-colors">
-                    <div class="text-emerald-500 text-xs font-mono mb-2">04 // DATA MUTATION</div>
-                    <h4 class="text-base font-bold text-white mb-2">MySQL Data Schema</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Structuring transactional database setups, query handling routines, relationship mappings, and data access layers.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 4: Production Application Pipelines -->
-        <section id="projects">
-            <div class="mb-12">
-                <h2 class="text-xs font-black uppercase tracking-widest text-blue-500 mb-2">// 04 // Application Repositories</h2>
-                <p class="text-3xl font-black tracking-tight text-white">Executed Technical Deployments</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Project Module Container 1: Deep Learning System -->
-                <div class="premium-glass rounded-3xl overflow-hidden flex flex-col justify-between">
-                    <div class="p-8">
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="text-[10px] font-black tracking-widest text-blue-400 uppercase bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-lg">Deep Learning Analytics Matrix</span>
-                            <span class="text-xs font-mono text-slate-500">Developer Role</span>
+                <div class="lg:col-span-8 spotlight-card theme-indigo p-7 sm:p-8 rounded-3xl">
+                    <div class="flex items-start gap-4">
+                        <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 items-center justify-center text-indigo-400 shrink-0 mt-1">
+                            <!-- Custom Intellectual Logic Node SVG -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                                <path d="M10 6.5h4M17.5 10v4M6.5 10v7.5H14" stroke-linecap="round"/>
+                            </svg>
                         </div>
-                        <h3 class="text-2xl font-black text-white mb-3 tracking-tight">Leaf Disease Detection System</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Engineered a robust computer vision predictive pipeline designed within an SDLC framework to diagnose crop health anomalies. Configured neural tensor pathways to ingest data inputs and generate immediate classification statuses.
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                            Motivated 2025 Computer Science graduate seeking an entry-level Software Engineer role where I can apply strong foundations in <span class="text-cyan-300 font-semibold">Java, Python, Golang, SQL, and Web Development</span> alongside modern <span class="text-purple-300 font-semibold">AI-assisted engineering workflows</span>. Passionate about writing clean, maintainable code, designing reliable backend data schemas, and contributing to high-impact production software teams.
                         </p>
-                        <ul class="space-y-3 text-sm text-slate-400 mb-6">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevrons-right" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i>
-                                <span>Attained a verified 94% statistical sorting prediction score via deep custom YOLO layer parameter configuration.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevrons-right" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i>
-                                <span>Mapped clean responsive view matrices leveraging specialized Streamlit layout frameworks.</span>
-                            </li>
-                        </ul>
                     </div>
-                    <div class="p-8 pt-0 border-t border-slate-900/60 bg-slate-950/20 flex gap-2">
-                        <span class="bg-slate-950 text-slate-400 px-3 py-1 rounded-md text-xs font-mono border border-slate-900">Python</span>
-                        <span class="bg-slate-950 text-slate-400 px-3 py-1 rounded-md text-xs font-mono border border-slate-900">YOLO Models</span>
-                        <span class="bg-slate-950 text-slate-400 px-3 py-1 rounded-md text-xs font-mono border border-slate-900">Streamlit UI</span>
+                </div>
+            </div>
+        </section>
+<!-- 02. TECHNICAL STACK & AI TOOLS -->
+        <section id="skills" class="reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-indigo-400 uppercase tracking-widest">
+                        <span>02</span>
+                        <span class="w-6 h-[1px] bg-indigo-500/50"></span>
+                        <span>Technical Arsenal</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Engineering Capabilities & AI Tools</h2>
+                </div>
+
+                <!-- Interactive Matrix Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="skill-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all">
+                        ALL MODULES
+                    </button>
+                    <button type="button" data-filter="ai" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:border-purple-400/40 hover:text-purple-300 transition-all">
+                        AI & GEN-AI
+                    </button>
+                    <button type="button" data-filter="dev" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:border-indigo-400/40 hover:text-indigo-300 transition-all">
+                        LANGUAGES & WEB
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-stagger" id="skills-grid">
+                <!-- Card 1: Core Languages (Cyan Theme) -->
+                <div data-category="dev" class="skill-card spotlight-card p-6 rounded-3xl group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/35 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform shadow-lg shadow-cyan-500/10">
+                            <!-- Custom Algo / Binary Tree Symbol -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="5" r="2.5"/>
+                                <circle cx="6" cy="18" r="2.5"/>
+                                <circle cx="18" cy="18" r="2.5"/>
+                                <path d="M10.5 7L7 15.5M13.5 7L17 15.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">CORE_SYS</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Core Languages</h3>
+                    <p class="text-xs text-slate-300/80 mb-5 leading-relaxed">Object-oriented and concurrent programming languages for enterprise logic.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-500/30">Java (OOP)</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-blue-500/15 text-blue-200 border border-blue-500/30">Python</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-200 border border-sky-500/30">Golang</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-white/[0.06] text-slate-200 border border-white/[0.12]">C Architecture</span>
                     </div>
                 </div>
 
-                <!-- Project Module Container 2: Enterprise Transaction Booking -->
-                <div class="premium-glass rounded-3xl overflow-hidden flex flex-col justify-between">
-                    <div class="p-8">
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="text-[10px] font-black tracking-widest text-purple-400 uppercase bg-purple-500/10 border border-purple-500/20 px-3 py-1.5 rounded-lg">Java Enterprise Architecture</span>
-                            <span class="text-xs font-mono text-slate-500">Full Stack Role</span>
+                <!-- Card 2: Web & Databases (Indigo Theme) -->
+                <div data-category="dev" class="skill-card spotlight-card theme-indigo p-6 rounded-3xl group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-600/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/10">
+                            <!-- Custom Full-Stack Layers Symbol -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <polygon points="12 2 22 8.5 12 15 2 8.5 12 2" stroke-linejoin="round"/>
+                                <polyline points="2 13.5 12 20 22 13.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="2 18 12 24 22 18" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+                            </svg>
                         </div>
-                        <h3 class="text-2xl font-black text-white mb-3 tracking-tight">Tour & Travel Management Engine</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Architected a digital data transformation tracking engine configured to orchestrate real-time travel and transaction workloads. Unified microservice-style data routers to connect frontend structures to strict query persistence tables.
-                        </p>
-                        <ul class="space-y-3 text-sm text-slate-400 mb-6">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevrons-right" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
-                                <span>Engineered secure RESTful routing structures handling queries between Spring Boot layers and React.js user components.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevrons-right" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
-                                <span>Conducted strict transaction isolation and component integration tests to completely eliminate transaction failure states.</span>
-                            </li>
-                        </ul>
+                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">FULL_STACK</span>
                     </div>
-                    <div class="p-8 pt-0 border-t border-slate-900/60 bg-slate-950/20 flex gap-2">
-                        <span class="bg-slate-950 text-slate-400 px-3 py-1 rounded-md text-xs font-mono border border-slate-900">Spring Boot</span>
-                        <span class="bg-slate-950 text-slate-400 px-3 py-1 rounded-md text-xs font-mono border border-slate-900">React.js</span>
-                        <span class="bg-slate-950 text-slate-400 px-3 py-1 rounded-md text-xs font-mono border border-slate-900">MySQL Engine</span>
+                    <h3 class="text-lg font-bold text-white mb-2">Web & Databases</h3>
+                    <p class="text-xs text-slate-300/80 mb-5 leading-relaxed">Responsive front-end frameworks and normalized relational database management.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-200 border border-amber-500/30">JavaScript (ES6+)</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-500/30">React.js</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/30">HTML5 & CSS3</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-violet-500/20 text-violet-200 border border-violet-400/35">MySQL</span>
+                    </div>
+                </div>
+                
+        <!-- Card 3: AI Tools & GenAI Workflows (Purple / Magenta Theme) -->
+                <div data-category="ai" class="skill-card spotlight-card theme-purple p-6 rounded-3xl group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/25 to-pink-600/20 border border-purple-400/40 flex items-center justify-center text-purple-300 group-hover:scale-110 transition-transform shadow-lg shadow-purple-500/15">
+                            <!-- Custom Neural Synapse / AI Core Symbol -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="3"/>
+                                <circle cx="4" cy="6" r="1.8"/>
+                                <circle cx="20" cy="6" r="1.8"/>
+                                <circle cx="4" cy="18" r="1.8"/>
+                                <circle cx="20" cy="18" r="1.8"/>
+                                <path d="M5.5 7.2L9.6 10.2M18.5 7.2L14.4 10.2M5.5 16.8L9.6 13.8M18.5 16.8L14.4 13.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/35 animate-pulse">AI_ENGINE</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Tools & GenAI</h3>
+                    <p class="text-xs text-slate-300/80 mb-5 leading-relaxed">Modern AI developer assistants for rapid prototyping, code synthesis & ML pipelines.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-purple-500/20 text-purple-200 border border-purple-400/35">GitHub Copilot</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/35">ChatGPT & Claude</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/35">Google Gemini</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-pink-500/15 text-pink-200 border border-pink-400/30">Cursor AI IDE</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">Prompt Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Tools & Platforms (Emerald Theme) -->
+                <div data-category="dev" class="skill-card spotlight-card theme-emerald p-6 rounded-3xl group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-400/35 flex items-center justify-center text-emerald-300 group-hover:scale-110 transition-transform shadow-lg shadow-emerald-500/10">
+                            <!-- Custom Terminal & Pipeline Gear Symbol -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                                <polyline points="7 9 10 12 7 15" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="12" y1="15" x2="17" y2="15" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">DEV_OPS</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">DevOps & Tooling</h3>
+                    <p class="text-xs text-slate-300/80 mb-5 leading-relaxed">Version control, command-line environments, and enterprise IDE ecosystems.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-500/30">Git & GitHub</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-teal-500/15 text-teal-200 border border-teal-500/30">Linux Bash CLI</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-white/[0.06] text-slate-200 border border-white/[0.12]">VS Code & Eclipse</span>
+                        <span class="skill-pill px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">Windows & Linux</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 5: Real-World Internships & Time Metrics -->
-        <section id="experience" class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
-            <div class="lg:col-span-2 space-y-6">
-                <div>
-                    <h2 class="text-xs font-black uppercase tracking-widest text-indigo-400 mb-2">// 05 // Industrial Production Runtime</h2>
-                    <p class="text-3xl font-black tracking-tight text-white">Experience Timeline</p>
+        <!-- 03. CORE CS FUNDAMENTALS -->
+        <section id="fundamentals" class="reveal">
+            <div class="mb-10 space-y-2">
+                <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-emerald-400 uppercase tracking-widest">
+                    <span>03</span>
+                    <span class="w-6 h-[1px] bg-emerald-500/50"></span>
+                    <span>Computer Science Core</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Core Engineering Fundamentals</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-stagger">
+                <div class="spotlight-card p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-cyan-400">01 // NETWORKING</span>
+                        <i data-lucide="network" class="w-5 h-5 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Computer Networks</h3>
+                    <p class="text-xs text-slate-300/85 leading-relaxed">Understanding OSI/TCP-IP protocol layers, packet routing, HTTP/HTTPS lifecycles, and secure client-server communication.</p>
                 </div>
 
-                <div class="relative border-l-2 border-slate-900 pl-6 ml-2 space-y-8 mt-8">
-                    <!-- Experience Block Node -->
-                    <div class="relative">
-                        <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-blue-500 border-4 border-slate-950 shadow-md"></span>
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                            <h4 class="text-xl font-bold text-white">AI & Cloud Virtual Intern</h4>
-                            <span class="text-xs font-black tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-lg">June 2024 – July 2024</span>
+                <div class="spotlight-card theme-purple p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-purple-400">02 // ALGORITHMS</span>
+                        <i data-lucide="cpu" class="w-5 h-5 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Data Structures & Logic</h3>
+                    <p class="text-xs text-slate-300/85 leading-relaxed">Implementing arrays, linked lists, trees, hash maps, and time-space complexity analysis for efficient computation.</p>
+                </div>
+
+                <div class="spotlight-card theme-indigo p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-indigo-400">03 // LIFECYCLE</span>
+                        <i data-lucide="git-branch" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">SDLC & Agile Delivery</h3>
+                    <p class="text-xs text-slate-300/85 leading-relaxed">End-to-end software development lifecycle from requirement analysis and architecture design to testing and deployment.</p>
+                </div>
+
+                <div class="spotlight-card theme-emerald p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-emerald-400">04 // DATABASES</span>
+                        <i data-lucide="database" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">MySQL Data Modeling</h3>
+                    <p class="text-xs text-slate-300/85 leading-relaxed">Designing normalized relational schemas, complex SQL joins, indexing strategies, and transactional integrity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. FEATURED PROJECTS -->
+        <section id="projects" class="reveal">
+            <div class="mb-10 space-y-2">
+                <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-cyan-400 uppercase tracking-widest">
+                    <span>04</span>
+                    <span class="w-6 h-[1px] bg-cyan-500/50"></span>
+                    <span>Applied Engineering</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Featured Software Deployments</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-stagger">
+                <!-- Project 1: Leaf Disease Detection System (Cyan/Emerald Accents) -->
+                <article class="spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-mono text-xs font-semibold">
+                                <i data-lucide="scan-eye" class="w-3.5 h-3.5"></i>
+                                Deep Learning & Computer Vision
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">Role: Developer</span>
                         </div>
-                        <p class="text-sm font-bold text-slate-500 mb-4">IBM SkillsBuild Platform</p>
-                        <ul class="space-y-2 text-sm text-slate-400">
-                            <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-500 mt-1 shrink-0"></i>Participated in high-velocity structural Agile team loops, mapping production workflows inside strict sprint routines.</li>
-                            <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-500 mt-1 shrink-0"></i>Designed an NLP-powered conversational query chatbot structure, shrinking interface processing response times by 40%.</li>
-                            <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-blue-500 mt-1 shrink-0"></i>Tested and debugged natural language processing sets, maintaining a verified 85% parsing classification score.</li>
+
+                        <h3 class="text-2xl font-extrabold text-white mb-3">Leaf Disease Detection System</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Built an automated crop health diagnostic pipeline utilizing deep learning image classification to detect plant leaf diseases early and recommend actionable remedies.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
+                                <span>Implemented image preprocessing, augmentation, and Convolutional Neural Network (CNN) inference pipelines in Python.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
+                                <span>Structured the application following modular SDLC practices for reliable model evaluation and rapid prediction response.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/25 text-xs font-mono text-cyan-200">Python</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/25 text-xs font-mono text-purple-200">Deep Learning</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-xs font-mono text-emerald-200">CNN</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] text-xs font-mono text-slate-300">SDLC</span>
+                        </div>
+                        <a href="https://github.com/Dileep-creator-jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors">
+                            <span>Source Code</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Tour & Travel Management System (Indigo/Purple Accents) -->
+                <article class="spotlight-card theme-indigo rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-xs font-semibold">
+                                <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
+                                Full-Stack Web & Database
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">Role: Full-Stack Developer</span>
+                        </div>
+
+                        <h3 class="text-2xl font-extrabold text-white mb-3">Tour & Travel Management System</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Engineered an end-to-end travel booking and itinerary management platform enabling users to browse tour packages, reserve accommodations, and manage trip schedules seamlessly.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400 mt-0.5 shrink-0"></i>
+                                <span>Designed normalized MySQL database schemas for user authentication, package catalogs, bookings, and payment records.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400 mt-0.5 shrink-0"></i>
+                                <span>Developed responsive front-end interfaces with clean CRUD operations and administrative dashboard controls.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/25 text-xs font-mono text-indigo-200">Java / Web</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/25 text-xs font-mono text-amber-200">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/25 text-xs font-mono text-purple-200">HTML/CSS/JS</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] text-xs font-mono text-slate-300">CRUD</span>
+                        </div>
+                        <a href="https://github.com/Dileep-creator-jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors">
+                            <span>Source Code</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+            <!-- 05. EXPERIENCE & EDUCATION -->
+        <section id="experience" class="reveal">
+            <div class="mb-10 space-y-2">
+                <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-purple-400 uppercase tracking-widest">
+                    <span>05</span>
+                    <span class="w-6 h-[1px] bg-purple-500/50"></span>
+                    <span>Credentials & Track Record</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Experience & Academic Background</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-stagger">
+                <!-- Experience Card (Emerald/Cyan Theme) -->
+                <div class="spotlight-card theme-emerald p-7 sm:p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-400/35 flex items-center justify-center text-emerald-300">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-mono text-xs text-emerald-400 font-semibold uppercase">Industry Internship</span>
+                            <h3 class="text-xl font-extrabold text-white">AI & Cloud Technologies Intern</h3>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-slate-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                            <span class="font-bold text-white">IBM SkillsBuild (Edunet Foundation)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-semibold">Certified</span>
+                        </div>
+                        <p class="leading-relaxed">
+                            Gained hands-on exposure to cloud deployment architectures, IBM Watson AI services, data analytics workflows, and building cloud-integrated intelligent applications.
+                        </p>
+                        <ul class="space-y-2 pt-2 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
+                                <span>Built and tested cloud-hosted AI models and automated data pipelines.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
+                                <span>Applied prompt design, cloud resource provisioning, and agile project documentation.</span>
+                            </li>
                         </ul>
                     </div>
                 </div>
-            </div>
 
-            <!-- Sidebar Certification Grid Verification Row -->
-            <div class="lg:col-span-1 space-y-6">
-                <div>
-                    <h2 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">// System Authentication</h2>
-                    <p class="text-3xl font-black tracking-tight text-white">Credentials</p>
+                <!-- Education Card (Purple/Indigo Theme) -->
+                <div class="spotlight-card theme-purple p-7 sm:p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-mono text-xs text-purple-400 font-semibold uppercase">Higher Education</span>
+                            <h3 class="text-xl font-extrabold text-white">B.Tech in Computer Science & Engineering</h3>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-slate-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                            <span class="font-bold text-white">Class of 2025 • Eluru, Andhra Pradesh</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono text-xs font-semibold">First Class</span>
+                        </div>
+                        <p class="leading-relaxed">
+                            Completed comprehensive coursework in Data Structures & Algorithms, Object-Oriented Programming (Java), Database Management Systems (MySQL), Operating Systems, and Computer Networks.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-purple-500/15 border border-purple-500/25 text-xs font-semibold text-purple-200">OOP & Java</span>
+                            <span class="px-3 py-1 rounded-xl bg-indigo-500/15 border border-indigo-500/25 text-xs font-semibold text-indigo-200">DBMS & SQL</span>
+                            <span class="px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/25 text-xs font-semibold text-cyan-200">Computer Networks</span>
+                            <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-xs font-semibold text-emerald-200">Operating Systems</span>
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="space-y-3 mt-8">
-                    <div class="premium-glass p-4 rounded-xl flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 shrink-0"><i data-lucide="verified"></i></div>
-                        <div><p class="text-sm font-bold text-white">C Programming Core</p><p class="text-xs text-slate-500">Infosys Verification Suite</p></div>
-                    </div>
-                    <div class="premium-glass p-4 rounded-xl flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 shrink-0"><i data-lucide="verified"></i></div>
-                        <div><p class="text-sm font-bold text-white">Python Programming Core</p><p class="text-xs text-slate-500">edX Systems Core Index</p></div>
-                    </div>
-                    <div class="premium-glass p-4 rounded-xl flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 shrink-0"><i data-lucide="verified"></i></div>
-                        <div><p class="text-sm font-bold text-white">Core + Advanced Java Stack</p><p class="text-xs text-slate-500">IT Solutions Certification</p></div>
-                    </div>
-                    <div class="premium-glass p-4 rounded-xl flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 shrink-0"><i data-lucide="verified"></i></div>
-                        <div><p class="text-sm font-bold text-white">Full Web Development</p><p class="text-xs text-slate-500">edX System Platform</p></div>
+   <!-- 06. CONTACT CTA BANNER -->
+        <section id="contact" class="reveal">
+            <div class="spotlight-card rounded-3xl p-8 sm:p-12 text-center border-cyan-500/25 relative overflow-hidden">
+                <div class="max-w-2xl mx-auto space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        OPEN TO IMMEDIATE OPPORTUNITIES
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Ready to Build Scalable Software Together?
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Whether you are hiring for a Software Engineer, Full-Stack Developer, or AI-enabled Engineering role, feel free to reach out directly via email or phone.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
+                        <a href="mailto:dileeppampana@gmail.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 font-bold text-sm shadow-xl shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>dileeppampana@gmail.com</span>
+                        </a>
+                        <a href="tel:+919347298567" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white font-semibold text-sm transition-all">
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                            <span>+91 9347298567</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -371,15 +832,267 @@
 
     </main>
 
-    <!-- Unified Master Global Footer -->
-    <footer class="border-t border-slate-900 bg-slate-950/80 backdrop-blur-md py-12 text-center text-xs tracking-widest text-slate-500">
-        <p class="mb-2">&copy; 2026 Pampana Dileep. All Rights Reserved. Fully Compiled Full Stack System Layout Architecture.</p>
-        <p class="text-slate-600 font-light">Built with pure semantic HTML structure and modular CSS layout variables.</p>
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-white/[0.08] bg-obsidian/90 py-10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p class="font-mono">© 2025 PAMPANA DILEEP. ENGINEERED FOR PERFORMANCE.</p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/Dileep-creator-jpg" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/Dileep3" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
+                <a href="mailto:dileeppampana@gmail.com" class="hover:text-cyan-400 transition-colors">Email</a>
+            </div>
+        </div>
     </footer>
 
-    <!-- Initialize Core Dynamic Icon Rendering -->
+    <!-- Interactive JavaScript -->
     <script>
-        lucide.createIcons();
+        // Render Lucide Icons immediately
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // 0. Scroll Reading Progress Indicator
+            const progressBar = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                if (!progressBar) return;
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+            }, { passive: true });
+
+            // 1. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // 2. Interactive Spotlight + Subtle 3D Perspective Tilt Cards
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -3.5;
+                    const rotateY = ((x - centerX) / centerX) * 3.5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            });
+
+            // 3. Interactive Matrix Filter for Skills & AI Modules
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+                        b.classList.add('bg-white/[0.04]', 'text-slate-300', 'border-white/[0.08]');
+                    });
+                    btn.classList.add('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+                    btn.classList.remove('bg-white/[0.04]', 'text-slate-300', 'border-white/[0.08]');
+
+                    skillCards.forEach(card => {
+                        const cat = card.getAttribute('data-category');
+                        if (filter === 'all' || cat === filter) {
+                            card.style.display = 'block';
+                            card.style.opacity = '1';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+               // 4. One-Click Email Copy with Fallback
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyEmailLabel = document.getElementById('copy-email-label');
+            if (copyEmailBtn && copyEmailLabel) {
+                copyEmailBtn.addEventListener('click', () => {
+                    const email = 'dileeppampana@gmail.com';
+                    const tempInput = document.createElement('input');
+                    tempInput.value = email;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        copyEmailLabel.textContent = 'Copied!';
+                    } catch (err) {
+                        copyEmailLabel.textContent = email;
+                    }
+                    document.body.removeChild(tempInput);
+                    setTimeout(() => {
+                        copyEmailLabel.textContent = 'Copy Email';
+                    }, 2200);
+                });
+            }
+
+            // 5. Dynamic Role Typewriter
+            const roleEl = document.getElementById('role-typewriter');
+            const roles = [
+                'Full-Stack Software Engineer',
+                'Java & Python Backend Developer',
+                'AI-Augmented Workflow Builder',
+                'Cloud & Relational DB Architect'
+            ];
+            let roleIdx = 0;
+            let charIdx = roles[0].length;
+            let isDeleting = false;
+
+            function typeRole() {
+                if (!roleEl) return;
+                const currentRole = roles[roleIdx];
+                if (isDeleting) {
+                    charIdx--;
+                    roleEl.textContent = currentRole.substring(0, charIdx);
+                } else {
+                    charIdx++;
+                    roleEl.textContent = currentRole.substring(0, charIdx);
+                }
+
+                let delay = isDeleting ? 40 : 75;
+                if (!isDeleting && charIdx === currentRole.length) {
+                    isDeleting = true;
+                    delay = 2000;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    delay = 350;
+                }
+                setTimeout(typeRole, delay);
+            }
+            setTimeout(typeRole, 2200);
+
+            // 6. Interactive Neural Network Particle Canvas
+            const canvas = document.getElementById('neural-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width = canvas.width = window.innerWidth;
+                let height = canvas.height = window.innerHeight;
+                const mouse = { x: null, y: null, radius: 140 };
+
+                window.addEventListener('resize', () => {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    mouse.x = e.clientX;
+                    mouse.y = e.clientY;
+                }, { passive: true });
+
+                const nodeColors = ['#06b6d4', '#6366f1', '#a855f7', '#10b981'];
+                const nodeCount = Math.min(48, Math.floor((width * height) / 28000));
+                const nodes = Array.from({ length: nodeCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.8 + 1.2,
+                    color: nodeColors[Math.floor(Math.random() * nodeColors.length)]
+                }));
+
+                function animateNeural() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    for (let i = 0; i < nodes.length; i++) {
+                        const n = nodes[i];
+                        n.x += n.vx;
+                        n.y += n.vy;
+
+                        if (n.x < 0 || n.x > width) n.vx *= -1;
+                        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                        // Draw node
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                        ctx.fillStyle = n.color;
+                        ctx.fill();
+
+                        // Connect nearby nodes
+                        for (let j = i + 1; j < nodes.length; j++) {
+                            const m = nodes[j];
+                            const dx = n.x - m.x;
+                            const dy = n.y - m.y;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist < 135) {
+                                ctx.beginPath();
+                                ctx.moveTo(n.x, n.y);
+                                ctx.lineTo(m.x, m.y);
+                                ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 135) * 0.22})`;
+                                ctx.lineWidth = 0.8;
+                                ctx.stroke();
+                            }
+                        }
+
+                        // Connect to cursor
+                        if (mouse.x !== null && mouse.y !== null) {
+                            const mdx = n.x - mouse.x;
+                            const mdy = n.y - mouse.y;
+                            const mdist = Math.hypot(mdx, mdy);
+                            if (mdist < mouse.radius) {
+                                ctx.beginPath();
+                                ctx.moveTo(n.x, n.y);
+                                ctx.lineTo(mouse.x, mouse.y);
+                                ctx.strokeStyle = `rgba(6, 182, 212, ${(1 - mdist / mouse.radius) * 0.45})`;
+                                ctx.lineWidth = 1;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    requestAnimationFrame(animateNeural);
+                }
+                animateNeural();
+                        }
+
+            // 7. Fail-Safe Scroll Reveal Animations
+            if ('IntersectionObserver' in window) {
+                document.documentElement.classList.add('js-animations-ready');
+                const revealTargets = document.querySelectorAll('.reveal, .reveal-stagger');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            entry.target.querySelectorAll('.reveal-stagger').forEach(child => {
+                                child.classList.add('is-visible');
+                            });
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+                revealTargets.forEach(el => observer.observe(el));
+
+                setTimeout(() => {
+                    revealTargets.forEach(el => el.classList.add('is-visible'));
+                }, 1500);
+            }
+        });
     </script>
 </body>
 </html>
+            
+
+                        
